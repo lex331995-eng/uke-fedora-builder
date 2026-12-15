@@ -136,14 +136,14 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          [[ $(uname -m) == aarch64 && $IMAGE_EVR =~ ^7[.]3[.][56]-[1-9][0-9]*[.]fc46$ &&
+          [[ $(uname -m) == aarch64 && $IMAGE_EVR =~ ^7[.]3[.][568]-[1-9][0-9]*[.]fc46$ &&
              $IMAGE_SOURCE =~ ^[0-9a-f]{40}$ && -n $IMAGE_RELEASE ]]
           [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends jq zstd
           output="$RUNNER_TEMP/rawhide-fastboot-desktop-build"
           bash scripts/build-image.sh --release rawhide --mode singleboot --filesystem ext4 \
-            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile normal --kernel-rpm "$IMAGE_EVR" \
+            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile unstable --kernel-rpm "$IMAGE_EVR" \
             --linux-size 8192 --jobs 2 --out "$output" --yes
           mapfile -t manifests < <(find "$output" -mindepth 3 -maxdepth 3 -path '*/artifacts/manifest.json')
           [[ ${#manifests[@]} == 1 ]]
