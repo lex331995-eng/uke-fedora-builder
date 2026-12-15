@@ -145,7 +145,7 @@ jobs:
           bash scripts/build-image.sh --release rawhide --mode singleboot --filesystem ext4 \
             --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile unstable --kernel-rpm "$IMAGE_EVR" \
             --linux-size 8192 --jobs 2 --out "$output" --yes
-          mapfile -t manifests < <(find "$output" -mindepth 3 -maxdepth 3 -path '*/artifacts/manifest.json')
+          mapfile -t manifests < <(sudo find "$output" -mindepth 3 -maxdepth 3 -path '*/artifacts/manifest.json')
           [[ ${#manifests[@]} == 1 ]]
           artifacts=${manifests[0]%/manifest.json}
           jq -e --arg release "$IMAGE_RELEASE" --arg source "$IMAGE_SOURCE" --arg evr "$IMAGE_EVR" --arg desktop "$IMAGE_DESKTOP" '
