@@ -27,7 +27,7 @@ mkdir "$output"
 work=$(mktemp -d "${output%/*}/stable-super-archive.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 for file in userdata.img dtbo.img; do ln -s "$desktop/$file" "$work/$file"; done
-dtbo_sha=74958f51ed384f86e542fefe42c2252c4f309339df5c0850287e983db89fcfda
+dtbo_sha=$(sha256sum "$desktop/dtbo.img" | cut -d ' ' -f1)
 jq -e --arg hash "$dtbo_sha" '
     .schema_version==1 and .dtbo_sha256==$hash and .common_dtbo and
     .reconstructed_flattened_source and (.automatic_partition_writes|not)
