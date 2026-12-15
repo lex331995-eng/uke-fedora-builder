@@ -47,7 +47,7 @@ source "$repo/src/public/repository-tools.sh"
 bash "$repo/src/public/repository-kernel.sh"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e --arg repo "$kernel_repo" --arg release "$expected_release" '
-  .kernel_profile==(.kernel_profile | IN("normal","unstable")) and .kernel_repository==$repo and
+  (.kernel_profile | IN("normal","unstable")) and .kernel_repository==$repo and
   .kernel_rpm_signature=="verified COPR signature" and .kernel_release==$release' "$info" >/dev/null
 [[ $(jq -er .kernel_source_commit "$info") == "$expected_source" ]] || fail 'kernel source differs from the qualified request'
 release=$(jq -er .kernel_release "$info")
