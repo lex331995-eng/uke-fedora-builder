@@ -5,13 +5,11 @@
 
 fastboot_rescue_kernel() {
     jq -e '
-        .kernel_profile=="normal" and .kernel_rpm_signature=="verified COPR signature" and
-        .kernel_family=="senemos-uke-linux-kernel-mainline" and
+        (.kernel_profile | IN("normal","unstable")) and .kernel_rpm_signature=="verified COPR signature" and
+        (.kernel_family | IN("senemos-uke-linux-kernel-mainline","senemos-uke-linux-kernel-mainline-unstable")) and
         (.kernel_source_commit|test("^[a-f0-9]{40}$")) and
         (.kernel_repository|IN("mcc45tr/uke-linux","mcc45tr/uke-linux-test","mcc45tr/uke-linux-unstable")) and
-        ((.kernel_release|test("^7[.]4[.][0-9]+-senemos$")) or
-         ((.kernel_release|test("^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$")) and
-          .kernel_release==.rpm_version_release))
+        (.kernel_release|test("^7[.][0-9]+[.][0-9]+-[1-9][0-9]*(-unstable|-senemos)?$"))
     ' "$1" >/dev/null
 }
 
