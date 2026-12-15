@@ -160,8 +160,8 @@ jobs:
           ' "$artifacts/installed-rpms.tsv"
           payload="$RUNNER_TEMP/rawhide-fastboot-desktop"
           mkdir "$payload"
-          mv "$artifacts/"{manifest.json,userdata.img,dtbo.img,dtbo-source-cohort.json,installed-rpms.tsv} "$payload/"
-          (cd "$payload"; sha256sum manifest.json userdata.img dtbo.img dtbo-source-cohort.json installed-rpms.tsv > SHA256SUMS)
+          mv "$artifacts/"{manifest.json,userdata.img,installed-rpms.tsv} "$payload/"
+          (cd "$payload"; sha256sum manifest.json userdata.img installed-rpms.tsv > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rawhide-fastboot-desktop
