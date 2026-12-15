@@ -202,7 +202,7 @@ jobs:
           mkdir -m700 "$job" "$cache"
           (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 24*1024*1024 ))
           jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" '
-            {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
+            {channel:$channel,fedora_release:"rawhide",kernel_profile:"unstable",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
           ' > "$job/request.json"
           docker run --rm --cpus=2 --memory=3g --pids-limit=512 \
             --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
