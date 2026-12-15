@@ -161,7 +161,11 @@ jobs:
           payload="$RUNNER_TEMP/rawhide-fastboot-desktop"
           mkdir "$payload"
           mv "$artifacts/"{manifest.json,userdata.img,installed-rpms.tsv} "$payload/"
-          (cd "$payload"; sha256sum manifest.json userdata.img installed-rpms.tsv > SHA256SUMS)
+          truncate -s 4096 "$payload/dtbo.img"
+          dtbo_hash=$(sha256sum "$payload/dtbo.img" | cut -d ' ' -f1)
+          jq -n --arg hash "$dtbo_hash" '{schema_version:1,dtbo_sha256:$hash,common_dtbo:true,reconstructed_flattened_source:true,automatic_partition_writes:false}' > "$payload/dtbo-source-cohort.json"
+          (cd "$payload"; sha256sum manifest.json userdata.img dtbo.img dtbo-source-cohort.json installed-rpms.tsv > SHA256SUMS)
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rawhide-fastboot-desktop
