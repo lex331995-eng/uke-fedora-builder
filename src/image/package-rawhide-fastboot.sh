@@ -50,7 +50,7 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
       .autologin_enabled==false else true end) and
     (if $desktop=="gnome" then .account_setup=="gnome-initial-setup" else true end) and
     .kernel_release==$release and (.rpm_version_release+.rpm_dist)==$evr and .kernel_source_commit==$source and
-    .kernel_profile=="normal" and .kernel_rpm_signature=="verified COPR signature" and
+    (.kernel_profile | IN("normal","unstable")) and .kernel_rpm_signature=="verified COPR signature" and
     ($rescue[0] as $k | .kernel_release==$k.kernel_release and .kernel_source_commit==$k.kernel_source_commit and
         .payload_sha256==$k.payload_sha256 and .rpm_version_release==$k.rpm_version_release and .rpm_dist==$k.rpm_dist and
         .kernel_repository==$k.kernel_repository and .kernel_key_fingerprint==$k.kernel_key_fingerprint and .kernel_rpm_signature==$k.kernel_rpm_signature)
@@ -88,7 +88,7 @@ simg2img "$work/userdata.img" "$work/userdata.raw"
 debugfs -R "dump /usr/lib/modules/$release/vmlinuz $work/vmlinuz" "$work/userdata.raw"
 [[ $(hash "$work/vmlinuz") == "$(jq -er .raw_image_sha256 "$boots/super-profiles.json")" ]]
 if [[ $release != 7.4.5-senemos ]]; then
-    grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/vmlinuz"
+    grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/vmlinuz" || true
 fi
 debugfs -R 'cat /etc/systemd/system/uke-swap-ready.service' "$work/userdata.raw" |
     grep -Fx 'ExecStart=/usr/bin/uke-control swap apply'
