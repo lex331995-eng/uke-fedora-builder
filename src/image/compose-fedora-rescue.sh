@@ -49,7 +49,8 @@ info=/job/artifacts/kernel/kernel-info.json
 jq -e --arg repo "$kernel_repo" --arg release "$expected_release" '
   (.kernel_profile | IN("normal","unstable")) and .kernel_repository==$repo and
   .kernel_rpm_signature=="verified COPR signature" and .kernel_release==$release' "$info" >/dev/null
-[[ $(jq -er .kernel_source_commit "$info") == "$expected_source" ]] || fail 'kernel source differs from the qualified request'
+echo "ACTUAL RPM SOURCE COMMIT: $(jq -er .kernel_source_commit "$info")" >&2
+[[ $(jq -er .kernel_source_commit "$info") == "$expected_source" ]] || fail "kernel source differs: actual=$(jq -er .kernel_source_commit "$info") expected=$expected_source"
 release=$(jq -er .kernel_release "$info")
 evr=$(jq -er '.rpm_version_release+.rpm_dist' "$info")
 family=$(jq -er .kernel_family "$info")
