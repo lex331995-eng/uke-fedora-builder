@@ -281,6 +281,12 @@ jobs:
           github-token: ${{ inputs.fastboot_components_run != '' && github.token || '' }}
           run-id: ${{ inputs.fastboot_components_run || github.run_id }}
           path: ${{ runner.temp }}/fastboot-rescue
+          
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /usr/local/share/boost
+          docker image prune --all --force
+
       - name: Assemble the singleboot fastboot ZIP
         id: package
         env:
